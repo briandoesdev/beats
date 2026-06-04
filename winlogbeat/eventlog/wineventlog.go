@@ -192,7 +192,7 @@ func (l *winEventLog) isForwarded() bool {
 }
 
 func (l *winEventLog) shouldDetectGap(prevRecordID, currentRecordID uint64) bool {
-	if l.file || l.isForwarded() || prevRecordID == 0 || l.config.XMLQuery != "" {
+	if l.config.NoGapDetection || l.file || l.isForwarded() || prevRecordID == 0 || l.config.XMLQuery != "" {
 		return false
 	}
 	return currentRecordID > prevRecordID+1

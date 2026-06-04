@@ -107,4 +107,9 @@ func TestShouldDetectGap(t *testing.T) {
 		l := &winEventLog{config: config{Name: "Application", XMLQuery: "<QueryList></QueryList>"}}
 		assert.False(t, l.shouldDetectGap(prevRecordID, currentRecordID), "filtered XML queries may omit record IDs; gaps are expected")
 	})
+
+	t.Run("no_gap_detection skips gap detection", func(t *testing.T) {
+		l := &winEventLog{config: config{Name: "Security", NoGapDetection: true}}
+		assert.False(t, l.shouldDetectGap(prevRecordID, currentRecordID))
+	})
 }
